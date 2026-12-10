@@ -85,6 +85,7 @@ export default function Home() {
           <span>ROBOTICS</span><i>µ</i>
           <span>EMBEDDED SYSTEMS</span><i>µ</i>
           <span>SOFTWARE</span><i>µ</i>
+          <span>MESALIBRE</span><i>µ</i>
           <span>PRODUCT</span>
         </section>
 
