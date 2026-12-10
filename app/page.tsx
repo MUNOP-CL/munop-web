@@ -34,6 +34,8 @@ export default function Home() {
           </nav>
         </header>
 
+        <ProductSelector />
+
         <section className="home-hero" id="top">
           <div className="home-hero-watermark">µNOP</div>
 
@@ -85,6 +87,7 @@ export default function Home() {
           <span>ROBOTICS</span><i>µ</i>
           <span>EMBEDDED SYSTEMS</span><i>µ</i>
           <span>SOFTWARE</span><i>µ</i>
+          <span>MESALIBRE</span><i>µ</i>
           <span>PRODUCT</span>
         </section>
 
@@ -121,8 +124,6 @@ export default function Home() {
             </article>
           ))}
         </section>
-
-        <ProductSelector />
 
         <section className="muai-research" id="research" aria-labelledby="muai-research-title">
           <div className="muai-research-meta">
