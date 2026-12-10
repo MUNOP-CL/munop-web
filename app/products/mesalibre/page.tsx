@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import SiteFooter from "../../components/SiteFooter";
+import SiteHeader from "../../components/SiteHeader";
 import MesaLibreScreen from "../../components/MesaLibreScreen";
 
 export const metadata: Metadata = {
@@ -27,26 +28,14 @@ const PILOT_MAILTO =
 export default function MesaLibrePage() {
   return (
     <main className="mesalibre-page">
-      <header>
-        <Link className="logo" href="/" aria-label="Volver a MUNOP">
-          <b>µ</b>NOP
-        </Link>
-
-        <div className="header-code">
-          MUNOP / PRODUCT 002
-          <br />
-          MESALIBRE
-        </div>
-
-        <nav>
-          <Link href="/">MUNOP</Link>
-          <a href="#platform">PLATFORM</a>
-          <a href="#pilot">PILOT</a>
-          <a className="contact" href="mailto:contacto@munop.cl">
-            CONTACTO ↗
-          </a>
-        </nav>
-      </header>
+      <SiteHeader
+        code={["MUNOP / PRODUCT 002", "MESALIBRE"]}
+        links={[
+          { label: "MUNOP", href: "/" },
+          { label: "PLATFORM", href: "#platform" },
+          { label: "PILOT", href: "#pilot" },
+        ]}
+      />
 
       <section className="hero" id="top">
         <div className="hero-watermark">µ</div>
@@ -177,12 +166,7 @@ export default function MesaLibrePage() {
         </a>
       </section>
 
-      <footer>
-        <Link className="logo footer-logo" href="/"><b>µ</b>NOP</Link>
-        <p>PRODUCT / 002 · MESALIBRE</p>
-        <a href="mailto:contacto@munop.cl">contacto@munop.cl</a>
-        <small>ANDROID PILOT · PUCÓN</small>
-      </footer>
+      <SiteFooter tagline="PRODUCT / 002 · MESALIBRE" note="ANDROID PILOT · PUCÓN" />
     </main>
   );
 }

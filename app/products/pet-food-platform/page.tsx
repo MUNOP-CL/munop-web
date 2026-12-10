@@ -1,4 +1,5 @@
-import Link from "next/link";
+import SiteFooter from "../../components/SiteFooter";
+import SiteHeader from "../../components/SiteHeader";
 
 const capabilities = [
   ["AUTOMATION", "Operación física automatizada"],
@@ -16,26 +17,14 @@ const steps = [
 export default function PetFoodPlatformPage() {
   return (
     <main>
-      <header>
-        <Link className="logo" href="/" aria-label="Volver a MUNOP">
-          <b>µ</b>NOP
-        </Link>
-
-        <div className="header-code">
-          MUNOP / PRODUCT 001
-          <br />
-          PET FOOD PLATFORM
-        </div>
-
-        <nav>
-          <Link href="/">MUNOP</Link>
-          <a href="#platform">PLATFORM</a>
-          <a href="#pilot">PILOT</a>
-          <a className="contact" href="mailto:contacto@munop.cl">
-            CONTACTO ↗
-          </a>
-        </nav>
-      </header>
+      <SiteHeader
+        code={["MUNOP / PRODUCT 001", "PET FOOD PLATFORM"]}
+        links={[
+          { label: "MUNOP", href: "/" },
+          { label: "PLATFORM", href: "#platform" },
+          { label: "PILOT", href: "#pilot" },
+        ]}
+      />
 
       <section className="hero" id="top">
         <div className="hero-watermark">µ</div>
@@ -177,12 +166,7 @@ export default function PetFoodPlatformPage() {
         </a>
       </section>
 
-      <footer>
-        <Link className="logo footer-logo" href="/"><b>µ</b>NOP</Link>
-        <p>PRODUCT / 001 · PET FOOD PLATFORM</p>
-        <a href="mailto:contacto@munop.cl">contacto@munop.cl</a>
-        <small>PROTOTYPE & COMMERCIAL VALIDATION</small>
-      </footer>
+      <SiteFooter tagline="PRODUCT / 001 · PET FOOD PLATFORM" note="PROTOTYPE & COMMERCIAL VALIDATION" />
     </main>
   );
 }

@@ -760,6 +760,7 @@ footer p,footer a,footer small{
   color:#667175
 }
 footer small{grid-column:2/4}
+footer .footer-logo{font-family:inherit;color:inherit}
 
 @media(max-width:900px){
   header{grid-template-columns:1fr auto}
