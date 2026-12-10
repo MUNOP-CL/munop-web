@@ -1,5 +1,6 @@
 import Link from "next/link";
 import MesaLibreScreen from "./MesaLibreScreen";
+import ProductCarousel from "./ProductCarousel";
 
 type Product = {
   number: string;
@@ -81,8 +82,8 @@ export default function ProductSelector() {
         <div className="selector-count">{total} PRODUCTS</div>
       </div>
 
-      <div className="product-track">
-        {products.map((product, i) => (
+      <ProductCarousel tabs={products.map(({ number, name }) => ({ number, name }))}>
+        {products.map((product) => (
           <article
             className={`product-slide${product.featured ? " product-slide--featured" : ""}`}
             key={product.number}
@@ -112,17 +113,9 @@ export default function ProductSelector() {
                 <PetFoodVisual number={product.number} />
               )}
             </div>
-
-            <div className="product-slide-foot">
-              <span>{pad(i + 1)}</span>
-              <div className="product-position">
-                <i style={{ width: `${((i + 1) / products.length) * 100}%` }} />
-              </div>
-              <span>{total}</span>
-            </div>
           </article>
         ))}
-      </div>
+      </ProductCarousel>
     </section>
   );
 }
