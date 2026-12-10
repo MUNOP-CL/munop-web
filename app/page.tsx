@@ -1,4 +1,6 @@
 import MunopBoot from "./components/MunopBoot";
+import SiteFooter from "./components/SiteFooter";
+import SiteHeader from "./components/SiteHeader";
 import ProductSelector from "./components/ProductSelector";
 
 const disciplines = [
@@ -13,26 +15,15 @@ export default function Home() {
       <MunopBoot />
 
       <main className="munop-home">
-        <header className="home-header">
-          <a className="logo" href="#top" aria-label="MUNOP inicio">
-            <b>µ</b>NOP
-          </a>
-
-          <div className="header-code">
-            MUNOP / CL
-            <br />
-            ROBOTICS + EMBEDDED + SOFTWARE
-          </div>
-
-          <nav>
-            <a href="#products">PRODUCTS</a>
-            <a href="/research/muai">RESEARCH / µAI</a>
-            <a href="#about">MUNOP</a>
-            <a className="contact" href="mailto:contacto@munop.cl">
-              CONTACTO ↗
-            </a>
-          </nav>
-        </header>
+        <SiteHeader
+          className="home-header"
+          code={["MUNOP / CL", "ROBOTICS + EMBEDDED + SOFTWARE"]}
+          links={[
+            { label: "PRODUCTS", href: "#products" },
+            { label: "RESEARCH / µAI", href: "/research/muai" },
+            { label: "MUNOP", href: "#about" },
+          ]}
+        />
 
         <ProductSelector />
 
@@ -166,14 +157,11 @@ export default function Home() {
           </a>
         </section>
 
-        <footer className="home-footer">
-          <div className="logo footer-logo">
-            <b>µ</b>NOP
-          </div>
-          <p>ROBOTICS / EMBEDDED SYSTEMS / SOFTWARE</p>
-          <a href="mailto:contacto@munop.cl">contacto@munop.cl</a>
-          <small>MUNOP — CHILE</small>
-        </footer>
+        <SiteFooter
+          className="home-footer"
+          tagline="ROBOTICS / EMBEDDED SYSTEMS / SOFTWARE"
+          note="MUNOP — CHILE"
+        />
       </main>
     </>
   );
