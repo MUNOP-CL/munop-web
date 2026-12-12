@@ -1,19 +1,32 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
 import MesaLibreScreen from "../../components/MesaLibreScreen";
+import PilotInterestForm from "../../components/PilotInterestForm";
 
 export const metadata: Metadata = {
-  title: "MesaLibre — Product 002 | MUNOP",
+  title: "MesaLibre — Producto 002 | MUNOP",
   description:
-    "MesaLibre conecta a visitantes con restaurantes locales de Pucón: mesas disponibles, promociones y lugares cercanos en un mapa.",
+    "MesaLibre conecta a visitantes con restaurantes de Pucón: mapa, mesas libres y promociones. Piloto Android desde el 2 de enero de 2027.",
 };
 
-const capabilities = [
-  ["MAP", "Restaurantes cercanos desde tu ubicación"],
-  ["AVAILABILITY", "Mesas libres visibles de un vistazo"],
-  ["PROMOTIONS", "Ofertas locales en el momento justo"],
-  ["OWNERS", "Cada negocio gestiona su propio perfil"],
+type Capability = { name: string; text: string; note?: string; tag?: string };
+
+const capabilities: Capability[] = [
+  { name: "MAPA", text: "Restaurantes cercanos, con el mapa centrado en tu ubicación." },
+  { name: "MESAS LIBRES", text: "Cada dueño actualiza sus mesas libres desde la app y tú las ves en el mapa." },
+  { name: "PROMOCIONES", text: "Cada restaurante publica sus propias promociones." },
+  {
+    name: "DUEÑOS",
+    text: "Cada local gestiona su perfil, logo, mesas y promociones desde “Mi negocio”. MUNOP aprueba cada restaurante antes de publicarlo.",
+  },
+  {
+    name: "PERSONAS CERCA",
+    tag: "NUEVO",
+    text: "Mira cuánta gente con la app está cerca de tu local ahora, a 1 km y a 5 km.",
+    note: "Solo conteos · ubicación redondeada a ~100 m · nada se guarda",
+  },
 ];
 
 const steps = [
@@ -22,18 +35,32 @@ const steps = [
   ["03", "DISFRUTA", "Llega directo al lugar y vive la oferta local de Pucón."],
 ];
 
-const PILOT_MAILTO =
-  "mailto:contacto@munop.cl?subject=MesaLibre%20-%20Inter%C3%A9s%20en%20piloto";
+/** Current state of the app. `pending` marks what isn't available yet. */
+const status: { key: string; value: string; pending?: boolean }[] = [
+  { key: "ESTADO_APP", value: "PILOTO ANDROID" },
+  { key: "PERSONAS_CERCA", value: "ACTIVO" },
+  { key: "SINCRONIZACIÓN", value: "EN DESARROLLO", pending: true },
+  { key: "IPHONE", value: "PRÓXIMAMENTE", pending: true },
+  { key: "RESERVAS", value: "FUTURO", pending: true },
+  { key: "PRIMERA_CIUDAD", value: "PUCÓN" },
+];
+
+/** Pilot offer: half price for everyone from 2 to 16 January 2027. Update after that. */
+const PILOT_OFFER = [
+  ["INICIO DEL PILOTO", "2 ENE 2027"],
+  ["DEL 2 AL 16 DE ENERO", "50% DE DESCUENTO"],
+];
 
 export default function MesaLibrePage() {
   return (
     <main className="mesalibre-page">
       <SiteHeader
-        code={["MUNOP / PRODUCT 002", "MESALIBRE"]}
+        code={["MUNOP / PRODUCTO 002", "MESALIBRE"]}
         links={[
           { label: "MUNOP", href: "/" },
-          { label: "PLATFORM", href: "#platform" },
-          { label: "PILOT", href: "#pilot" },
+          { label: "PLATAFORMA", href: "#platform" },
+          { label: "ESTADO", href: "#estado" },
+          { label: "PILOTO", href: "#pilot" },
         ]}
       />
 
@@ -42,30 +69,30 @@ export default function MesaLibrePage() {
 
         <div className="hero-main">
           <div className="system-line">
-            <span>PRODUCT / 002 · MAIN PROJECT</span>
-            <span>STATUS: ANDROID PILOT</span>
+            <span>PRODUCTO / 002 · PROYECTO PRINCIPAL</span>
+            <span>ESTADO: PILOTO ANDROID</span>
           </div>
 
           <p className="kicker">MESALIBRE BY µNOP</p>
 
           <h1>
-            VISITORS
+            MESAS
             <br />
-            <span>MEET</span>
+            <span>LIBRES,</span>
             <br />
-            LOCAL TABLES.
+            SABOR LOCAL.
           </h1>
 
           <p className="lead">
             Conectamos visitantes con la oferta local: una app para descubrir
-            restaurantes de Pucón, ver su disponibilidad y sus promociones.
+            restaurantes de Pucón, ver sus mesas libres y sus promociones.
           </p>
 
           <div className="actions">
             <a className="primary" href="#platform">
               CONOCER EL PROYECTO <i>→</i>
             </a>
-            <a className="secondary" href={PILOT_MAILTO}>
+            <a className="secondary" href="#pilot">
               SUMAR MI RESTAURANTE
             </a>
           </div>
@@ -73,14 +100,14 @@ export default function MesaLibrePage() {
 
         <div className="product-stage product-stage--mesalibre">
           <div className="stage-label">
-            <span>MUNOP / CONCEPT VISUAL</span>
-            <span>PRODUCT / 002</span>
+            <span>MUNOP / VISUAL CONCEPTUAL</span>
+            <span>PRODUCTO / 002</span>
           </div>
 
           <MesaLibreScreen size="large" />
 
           <div className="stage-foot">
-            <span>ANDROID APP / PILOT V1</span>
+            <span>DATOS DE EJEMPLO</span>
             <span>PUCÓN · CHILE</span>
           </div>
         </div>
@@ -88,9 +115,9 @@ export default function MesaLibrePage() {
 
       <section className="ticker">
         <span>MUNOP</span><i>µ</i>
-        <span>PRODUCT / 002</span><i>µ</i>
+        <span>PRODUCTO / 002</span><i>µ</i>
         <span>PUCÓN</span><i>µ</i>
-        <span>LOCAL TOURISM</span><i>µ</i>
+        <span>TURISMO LOCAL</span><i>µ</i>
         <span>MESALIBRE</span>
       </section>
 
@@ -100,30 +127,31 @@ export default function MesaLibrePage() {
           <p>MUNOP<br />MESALIBRE</p>
         </aside>
         <div>
-          <p className="kicker">WHAT WE ARE BUILDING</p>
+          <p className="kicker">QUÉ ESTAMOS CONSTRUYENDO</p>
           <h2>UNA PLATAFORMA PARA DESCUBRIR Y <em>DISFRUTAR PUCÓN.</em></h2>
           <p className="manifesto-copy">
-            MesaLibre conecta a visitantes con restaurantes locales y facilita
-            el descubrimiento de lugares, disponibilidad y promociones. Juntos
-            impulsamos el turismo local.
+            MesaLibre muestra en un mapa los restaurantes de Pucón con mesas
+            libres y promociones activas. Cada dueño mantiene su información al
+            día desde la app, y MUNOP aprueba cada local antes de publicarlo.
           </p>
         </div>
       </section>
 
-      <section className="capabilities">
-        {capabilities.map(([name, text], i) => (
-          <article key={name}>
-            <span>0{i + 1}</span>
+      <section className="capabilities capabilities--five">
+        {capabilities.map(({ name, text, note, tag }, i) => (
+          <article key={name} className={tag ? "is-new" : undefined}>
+            <span>0{i + 1}{tag ? ` · ${tag}` : ""}</span>
             <h3>{name}</h3>
             <p>{text}</p>
+            {note && <small>{note}</small>}
           </article>
         ))}
       </section>
 
       <section className="operation">
         <div className="operation-title">
-          <p className="kicker">HOW IT WORKS / V1</p>
-          <h2>OPEN<br />THE MAP.<br /><span>FIND</span><br />YOUR TABLE.</h2>
+          <p className="kicker">CÓMO FUNCIONA / V1</p>
+          <h2>ABRE<br />EL MAPA.<br /><span>ENCUENTRA</span><br />TU MESA.</h2>
         </div>
         <div className="steps">
           {steps.map(([n, title, text]) => (
@@ -135,38 +163,46 @@ export default function MesaLibrePage() {
         </div>
       </section>
 
-      <section className="prototype">
+      <section className="prototype" id="estado">
         <div className="prototype-code">
-          <span>APP_STATUS</span><strong>ANDROID PILOT</strong>
-          <span>MULTI_DEVICE_SYNC</span><strong>IN DEVELOPMENT</strong>
-          <span>FIRST_CITY</span><strong>PUCÓN</strong>
+          {status.map(({ key, value, pending }) => (
+            <Fragment key={key}>
+              <span>{key}</span>
+              <strong className={pending ? "is-pending" : undefined}>{value}</strong>
+            </Fragment>
+          ))}
         </div>
         <div>
-          <p className="kicker">REAL APP / CURRENT STATE</p>
-          <h2>THE APP<br />ALREADY <span>RUNS.</span></h2>
+          <p className="kicker">ESTADO ACTUAL / PILOTO</p>
+          <h2>LA APP<br />YA <span>FUNCIONA.</span></h2>
           <p>
-            El piloto funciona en Android: mapa con tu ubicación, restaurantes
-            con su logo, mesas disponibles y un espacio para que cada dueño
-            gestione su negocio. La sincronización entre dispositivos está en
-            desarrollo.
+            El piloto funciona en Android: mapa centrado en tu ubicación,
+            restaurantes con su logo, mesas libres, promociones y “Mi negocio”
+            para cada dueño. “Personas cerca” ya funciona entre teléfonos; los
+            datos de restaurantes, mesas y promociones todavía se guardan en
+            cada teléfono, y la sincronización está en desarrollo.
           </p>
         </div>
       </section>
 
       <section className="pilot" id="pilot">
         <div className="pilot-mark">µ</div>
-        <p className="kicker">PILOT PROGRAM / RESTAURANTS</p>
+        <p className="kicker">PROGRAMA PILOTO / RESTAURANTES</p>
         <h2>BUSCAMOS<br /><span>RESTAURANTES</span><br />EN PUCÓN.</h2>
+        <dl className="pilot-offer">
+          {PILOT_OFFER.map(([label, value]) => (
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
         <p>
           Si tienes un restaurante en Pucón y quieres que los visitantes
-          encuentren tus mesas libres y promociones, conversemos.
+          encuentren tus mesas libres y promociones, déjanos tus datos y te
+          contactamos.
         </p>
-        <a href={PILOT_MAILTO}>
-          QUIERO SUMAR MI RESTAURANTE <i>→</i>
-        </a>
+        <PilotInterestForm />
       </section>
 
-      <SiteFooter tagline="PRODUCT / 002 · MESALIBRE" note="ANDROID PILOT · PUCÓN" />
+      <SiteFooter tagline="PRODUCTO / 002 · MESALIBRE" note="PILOTO ANDROID · PUCÓN" />
     </main>
   );
 }

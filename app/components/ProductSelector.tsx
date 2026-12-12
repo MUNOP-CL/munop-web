@@ -18,11 +18,11 @@ const products: Product[] = [
   {
     number: "002",
     featured: true,
-    status: "ANDROID PILOT / PUCÓN",
+    status: "PILOTO ANDROID / PUCÓN",
     name: "MESALIBRE",
-    headline: "FREE TABLES. LOCAL FLAVOR.",
+    headline: "MESAS LIBRES. SABOR LOCAL.",
     description:
-      "Una app que conecta a visitantes con restaurantes locales de Pucón: mesas disponibles, promociones y lugares cercanos, todo en un mapa.",
+      "Una app que conecta a visitantes con restaurantes de Pucón: mesas libres, promociones y lugares cercanos en un mapa. Piloto desde el 2 de enero de 2027.",
     href: "/products/mesalibre",
     visual: "mesalibre",
   },
@@ -45,7 +45,7 @@ function MesaLibreVisual({ number }: { number: string }) {
     <div className="product-visual product-visual--mesalibre" aria-label="MesaLibre visual conceptual">
       <span className="product-visual-code">MUNOP / PRODUCT {number}</span>
       <MesaLibreScreen />
-      <span className="product-visual-status">CONCEPT VISUAL / ANDROID PILOT</span>
+      <span className="product-visual-status">VISUAL CONCEPTUAL / DATOS DE EJEMPLO</span>
     </div>
   );
 }
